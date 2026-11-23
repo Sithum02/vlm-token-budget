@@ -1,0 +1,9 @@
+torch>=2.1
+transformers>=4.57
+accelerate
+bitsandbytes   # only for llava-1.5-7b (4-bit); needs a CUDA GPU
+datasets>=3.0
+pillow
+numpy
+matplotlib
+tqdm

@@ -1,0 +1,231 @@
+{
+ "task": "textvqa",
+ "model": "llava-ov-0.5b",
+ "n": 500,
+ "results": {
+  "full@729": {
+   "method": "full",
+   "tokens": 729,
+   "main": 56.82000000000001,
+   "all": {
+    "acc": 56.82000000000001,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.5896165743696938,
+   "kv_cache_mb": 8.851359375000001
+  },
+  "pool@324": {
+   "method": "pool",
+   "tokens": 324,
+   "main": 46.66,
+   "all": {
+    "acc": 46.66,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.26126073371433367,
+   "kv_cache_mb": 4.1052656249999995
+  },
+  "pool@169": {
+   "method": "pool",
+   "tokens": 169,
+   "main": 36.5,
+   "all": {
+    "acc": 36.5,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.1430598723869737,
+   "kv_cache_mb": 2.288859375
+  },
+  "pool@81": {
+   "method": "pool",
+   "tokens": 81,
+   "main": 32.04,
+   "all": {
+    "acc": 32.04,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.0777916527451177,
+   "kv_cache_mb": 1.257609375
+  },
+  "random@324": {
+   "method": "random",
+   "tokens": 324,
+   "main": 44.66,
+   "all": {
+    "acc": 44.66,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.26126073371433367,
+   "kv_cache_mb": 4.1052656249999995
+  },
+  "random@169": {
+   "method": "random",
+   "tokens": 169,
+   "main": 37.62,
+   "all": {
+    "acc": 37.62,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.1430598723869737,
+   "kv_cache_mb": 2.288859375
+  },
+  "random@81": {
+   "method": "random",
+   "tokens": 81,
+   "main": 28.860000000000003,
+   "all": {
+    "acc": 28.860000000000003,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.0777916527451177,
+   "kv_cache_mb": 1.257609375
+  },
+  "vis_attn@324": {
+   "method": "vis_attn",
+   "tokens": 324,
+   "main": 51.08,
+   "all": {
+    "acc": 51.08,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.26126073371433367,
+   "kv_cache_mb": 4.1052656249999995
+  },
+  "vis_attn@169": {
+   "method": "vis_attn",
+   "tokens": 169,
+   "main": 44.06,
+   "all": {
+    "acc": 44.06,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.1430598723869737,
+   "kv_cache_mb": 2.288859375
+  },
+  "vis_attn@81": {
+   "method": "vis_attn",
+   "tokens": 81,
+   "main": 34.02,
+   "all": {
+    "acc": 34.02,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.0777916527451177,
+   "kv_cache_mb": 1.257609375
+  },
+  "visionzip@324": {
+   "method": "visionzip",
+   "tokens": 324,
+   "main": 50.54,
+   "all": {
+    "acc": 50.54,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.26126073371433367,
+   "kv_cache_mb": 4.1052656249999995
+  },
+  "visionzip@169": {
+   "method": "visionzip",
+   "tokens": 169,
+   "main": 44.12,
+   "all": {
+    "acc": 44.12,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.1430598723869737,
+   "kv_cache_mb": 2.288859375
+  },
+  "visionzip@81": {
+   "method": "visionzip",
+   "tokens": 81,
+   "main": 33.38,
+   "all": {
+    "acc": 33.38,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.0777916527451177,
+   "kv_cache_mb": 1.257609375
+  },
+  "divprune@324": {
+   "method": "divprune",
+   "tokens": 324,
+   "main": 46.44,
+   "all": {
+    "acc": 46.44,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.26126073371433367,
+   "kv_cache_mb": 4.1052656249999995
+  },
+  "divprune@169": {
+   "method": "divprune",
+   "tokens": 169,
+   "main": 39.26,
+   "all": {
+    "acc": 39.26,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.1430598723869737,
+   "kv_cache_mb": 2.288859375
+  },
+  "divprune@81": {
+   "method": "divprune",
+   "tokens": 81,
+   "main": 31.139999999999997,
+   "all": {
+    "acc": 31.139999999999997,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.0777916527451177,
+   "kv_cache_mb": 1.257609375
+  },
+  "text_attn@324": {
+   "method": "text_attn",
+   "tokens": 324,
+   "main": 49.32,
+   "all": {
+    "acc": 49.32,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.26126073371433367,
+   "kv_cache_mb": 4.1052656249999995
+  },
+  "text_attn@169": {
+   "method": "text_attn",
+   "tokens": 169,
+   "main": 37.8,
+   "all": {
+    "acc": 37.8,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.1430598723869737,
+   "kv_cache_mb": 2.288859375
+  },
+  "text_attn@81": {
+   "method": "text_attn",
+   "tokens": 81,
+   "main": 24.9,
+   "all": {
+    "acc": 24.9,
+    "n": 500
+   },
+   "llm_prefill_tflops": 0.0777916527451177,
+   "kv_cache_mb": 1.257609375
+  }
+ },
+ "methods": [
+  "full",
+  "pool",
+  "random",
+  "vis_attn",
+  "visionzip",
+  "divprune",
+  "text_attn"
+ ],
+ "budgets": [
+  324,
+  169,
+  81
+ ],
+ "seed": 0
+}
