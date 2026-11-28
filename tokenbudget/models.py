@@ -37,6 +37,11 @@ def _sync(device):
         torch.cuda.synchronize()
 
 
+def _float_dtype(module):
+    """dtype of a module's floating-point parameters (4-bit layers store their weights as packed uint8)."""
+    return next(p.dtype for p in module.parameters() if p.is_floating_point())
+
+
 class VLM:
     def __init__(self, name, device=None, dtype=None, vision_fp32=False):
         spec = MODELS[name]
@@ -46,9 +51,12 @@ class VLM:
         kw = dict(dtype=self.dtype, attn_implementation='sdpa')
         if spec['quant4']:
             assert self.device.startswith('cuda'), "4-bit loading (bitsandbytes) needs a CUDA GPU"
+            # Only the LLM is quantized; the vision encoder and projector stay in fp16. transformers 4.x matches
+            # these names anywhere in a module's path, 5.x only from its start, hence the '.*' patterns as well.
             kw['quantization_config'] = BitsAndBytesConfig(
                 load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=self.dtype,
-                llm_int8_skip_modules=['vision_tower', 'multi_modal_projector', 'lm_head'])
+                llm_int8_skip_modules=['vision_tower', 'multi_modal_projector', 'lm_head',
+                                       r'.*vision_tower', r'.*multi_modal_projector'])
             kw['device_map'] = {'': 0}
         self.model = spec['cls'].from_pretrained(spec['repo'], **kw).eval()
         if 'device_map' not in kw:
@@ -79,7 +87,7 @@ class VLM:
         pv = self.processor.image_processor(images=image, return_tensors='pt')['pixel_values']
         if pv.ndim == 5:          # LLaVA-OneVision returns [base view, AnyRes tiles...]: keep the base view only
             pv = pv[:, 0]
-        return pv.to(self.device, next(self.vision.parameters()).dtype)
+        return pv.to(self.device, _float_dtype(self.vision))
 
     @torch.no_grad()
     def encode_image(self, image, with_attention=False):
@@ -102,7 +110,7 @@ class VLM:
         h = out.hidden_states[self.feature_layer]
         if self.drop_cls:
             h = h[:, 1:]
-        feats = self.projector(h.to(next(self.projector.parameters()).dtype))[0]
+        feats = self.projector(h.to(_float_dtype(self.projector)))[0]
         n = feats.shape[0]
         grid = int(round(n ** 0.5))
         assert grid * grid == n, f"expected a square token grid, got {n} tokens"
